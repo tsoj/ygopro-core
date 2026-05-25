@@ -137,6 +137,12 @@ int OCG_LoadScript(OCG_Duel ocg_duel, const char* buffer, uint32_t length, const
 	return pduel->lua->load_script(buffer, length, name);
 }
 
+uint32_t OCG_DuelLastNewCardId(OCG_Duel ocg_duel) {
+	auto* pduel = static_cast<duel*>(ocg_duel);
+	const uint32_t next = pduel->game_field->infos.card_id;
+	return next ? next - 1 : 0;
+}
+
 uint32_t OCG_DuelQueryCount(OCG_Duel ocg_duel, uint8_t team, uint32_t loc) {
 	auto* pduel = static_cast<duel*>(ocg_duel);
 	if(team > 1)

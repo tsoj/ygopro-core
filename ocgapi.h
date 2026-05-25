@@ -40,6 +40,11 @@ OCGAPI void OCG_DuelSetResponse(OCG_Duel ocg_duel, const void* buffer, uint32_t 
 OCGAPI int OCG_LoadScript(OCG_Duel ocg_duel, const char* buffer, uint32_t length, const char* name);
 
 OCGAPI uint32_t OCG_DuelQueryCount(OCG_Duel ocg_duel, uint8_t team, uint32_t loc);
+
+/* Returns the cardid assigned to the most recently registered card on this duel.
+ * Useful right after OCG_DuelNewCard to associate the load-order index with the
+ * internal cardid used in every subsequent ygopro-core message. */
+OCGAPI uint32_t OCG_DuelLastNewCardId(OCG_Duel ocg_duel);
 OCGAPI void* OCG_DuelQuery(OCG_Duel ocg_duel, uint32_t* length, const OCG_QueryInfo* info_ptr);
 OCGAPI void* OCG_DuelQueryLocation(OCG_Duel ocg_duel, uint32_t* length, const OCG_QueryInfo* info_ptr);
 OCGAPI void* OCG_DuelQueryField(OCG_Duel ocg_duel, uint32_t* length);
