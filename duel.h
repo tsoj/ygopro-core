@@ -100,7 +100,7 @@ public:
 	void write_buffer(const void* data, size_t size);
 	void clear_buffer();
 	void set_response(const void* resp, size_t len);
-	int32_t get_next_integer(int32_t l, int32_t h);
+	int32_t get_next_integer(int32_t l, int32_t h, OCG_RNGPurpose purpose = OCG_RNG_PURPOSE_SCRIPT);
 	duel_message* new_message(uint8_t message);
 	const card_data& read_card(uint32_t code);
 	inline void handle_message(const char* message, OCG_LogTypes type) {
@@ -112,6 +112,8 @@ public:
 private:
 	std::deque<duel_message> messages;
 	RNG::Xoshiro256StarStar random;
+	OCG_RNGHook rng_hook;
+	void* rng_payload;
 	OCG_DataReader read_card_callback;
 	OCG_ScriptReader read_script_callback;
 	OCG_LogHandler handle_message_callback;

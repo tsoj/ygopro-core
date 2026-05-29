@@ -35,6 +35,25 @@ typedef enum OCG_DuelStatus {
 
 typedef void* OCG_Duel;
 
+/* Purpose tag for each random draw, passed to OCG_RNGHook so a host can
+ * distinguish private randomness (deck/hand/set-card shuffles — never exposed
+ * to players) from public randomness (coin, dice, random-select, scripted
+ * Duel.GetRandomNumber — observable in real time by both players). */
+typedef enum OCG_RNGPurpose {
+	OCG_RNG_PURPOSE_SHUFFLE,        /* private: deck/hand/extra/set-card shuffle */
+	OCG_RNG_PURPOSE_COIN,           /* public:  TossCoin */
+	OCG_RNG_PURPOSE_DICE,           /* public:  TossDice */
+	OCG_RNG_PURPOSE_RANDOM_SELECT,  /* public:  Group.RandomSelect / random pick */
+	OCG_RNG_PURPOSE_SCRIPT          /* public:  Duel.GetRandomNumber */
+}OCG_RNGPurpose;
+
+/* Optional host hook over the duel's uniform-integer RNG. When set on
+ * OCG_DuelOptions, every random draw is delegated here instead of the internal
+ * PRNG; the hook must return a uniformly-distributed integer in [low, high].
+ * When null, the internal Xoshiro256** seeded from OCG_DuelOptions.seed is used
+ * (default, unchanged behavior). */
+typedef int32_t (*OCG_RNGHook)(void* payload, int purpose, int32_t low, int32_t high);
+
 typedef struct OCG_CardData {
 	uint32_t code;
 	uint32_t alias;
@@ -75,6 +94,8 @@ typedef struct OCG_DuelOptions {
 	OCG_DataReaderDone cardReaderDone;
 	void* payload4; /* relayed to cardReaderDone */
 	uint8_t enableUnsafeLibraries;
+	OCG_RNGHook rngHook; /* optional; if null, the internal PRNG is used */
+	void* rngPayload; /* relayed to rngHook */
 }OCG_DuelOptions;
 
 typedef struct OCG_NewCardInfo {

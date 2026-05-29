@@ -1398,7 +1398,7 @@ LUA_STATIC_FUNCTION(ShuffleSetCard) {
 		seq[ct] = current.sequence;
 	}
 	for(int32_t i = ct - 1; i > 0; --i) {
-		int32_t s = pduel->get_next_integer(0, i);
+		int32_t s = pduel->get_next_integer(0, i, OCG_RNG_PURPOSE_SHUFFLE);
 		std::swap(ms[i], ms[s]);
 	}
 	auto& field = pduel->game_field;
@@ -4008,7 +4008,7 @@ LUA_STATIC_FUNCTION(GetRandomNumber) {
 		max = lua_get<uint32_t>(L, 2);
 	} else
 		max = lua_get<uint32_t>(L, 1);
-	lua_pushinteger(L, pduel->get_next_integer(min, max));
+	lua_pushinteger(L, pduel->get_next_integer(min, max, OCG_RNG_PURPOSE_SCRIPT));
 	return 1;
 }
 LUA_STATIC_FUNCTION(AssumeReset) {

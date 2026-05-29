@@ -955,7 +955,7 @@ void field::shuffle(uint8_t playerid, uint8_t location) {
 			upper_bound -= player[playerid].extra_p_count;
 		if(upper_bound > 1) {
 			for(int32_t i = 0; i < upper_bound - 1; ++i) {
-				auto r = pduel->get_next_integer(i, upper_bound - 1);
+				auto r = pduel->get_next_integer(i, upper_bound - 1, OCG_RNG_PURPOSE_SHUFFLE);
 				auto* t = to_shuffle[i];
 				to_shuffle[i] = to_shuffle[r];
 				to_shuffle[r] = t;

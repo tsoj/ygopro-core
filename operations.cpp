@@ -6036,7 +6036,7 @@ bool field::process(Processors::TossCoin& arg) {
 		message->write<uint8_t>(count);
 		core.coin_results.reserve(count);
 		for(int32_t i = 0; i < count; ++i) {
-			auto coin = pduel->get_next_integer(0, 1);
+			auto coin = pduel->get_next_integer(0, 1, OCG_RNG_PURPOSE_COIN);
 			core.coin_results.push_back(static_cast<bool>(coin));
 			message->write<uint8_t>(coin);
 		}
@@ -6113,7 +6113,7 @@ bool field::process(Processors::TossDice& arg) {
 		message->write<uint8_t>(playerid);
 		message->write<uint8_t>(count1);
 		for(int32_t i = 0; i < count1; ++i) {
-			const auto dice = pduel->get_next_integer(1, 6);
+			const auto dice = pduel->get_next_integer(1, 6, OCG_RNG_PURPOSE_DICE);
 			core.dice_results.push_back(dice);
 			message->write<uint8_t>(dice);
 		}
@@ -6122,7 +6122,7 @@ bool field::process(Processors::TossDice& arg) {
 			message->write<uint8_t>(1 - playerid);
 			message->write<uint8_t>(count2);
 			for(int32_t i = 0; i < count2; ++i) {
-				const auto dice = pduel->get_next_integer(1, 6);
+				const auto dice = pduel->get_next_integer(1, 6, OCG_RNG_PURPOSE_DICE);
 				core.dice_results.push_back(dice);
 				message->write<uint8_t>(dice);
 			}

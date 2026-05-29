@@ -14,6 +14,7 @@
 
 duel::duel(const OCG_DuelOptions& options, bool& valid_lua_lib) :
 	random({ options.seed[0], options.seed[1], options.seed[2], options.seed[3] }),
+	rng_hook(options.rngHook), rng_payload(options.rngPayload),
 	read_card_callback(options.cardReader), read_script_callback(options.scriptReader),
 	handle_message_callback(options.logHandler), read_card_done_callback(options.cardReaderDone),
 	read_card_payload(options.payload1), read_script_payload(options.payload2),
@@ -132,8 +133,13 @@ void duel::set_response(const void* resp, size_t len) {
 	std::memcpy(game_field->returns.data.data(), resp, len);
 }
 // uniform integer distribution
-int32_t duel::get_next_integer(int32_t l, int32_t h) {
+int32_t duel::get_next_integer(int32_t l, int32_t h, OCG_RNGPurpose purpose) {
 	assert(l <= h);
+	// When a host RNG hook is installed it owns all randomness: it can replay
+	// recorded public outcomes and synthesize fresh private (shuffle) ones,
+	// keyed off `purpose`. With no hook the behavior is the original PRNG path.
+	if(rng_hook)
+		return rng_hook(rng_payload, static_cast<int>(purpose), l, h);
 	const uint64_t range = int64_t(h) - int64_t(l) + 1;
 	const uint64_t lim = random.max() % range;
 	uint64_t n;

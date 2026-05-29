@@ -119,6 +119,7 @@ void insert_value(std::vector<uint8_t>& vec, const T& _val) {
 
 void card::get_infos(uint32_t query_flag) {
 	CHECK_AND_INSERT(QUERY_CODE, data.code);
+	CHECK_AND_INSERT(QUERY_CARDID, cardid);
 	CHECK_AND_INSERT(QUERY_POSITION, get_info_location().position);
 	CHECK_AND_INSERT(QUERY_ALIAS, get_code());
 	CHECK_AND_INSERT(QUERY_TYPE, get_type());
